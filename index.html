@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Farm Frenzy Pc Games — APK Unlock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --neon-blue: #00b4ff;
+    --neon-blue-glow: rgba(0,180,255,0.45);
+    --neon-blue-dim: rgba(0,180,255,0.15);
+    --glass-bg: rgba(255,255,255,0.07);
+    --glass-border: rgba(255,255,255,0.18);
+    --glass-shadow: 0 8px 48px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.06);
+    --red-err: #ff4d5a;
+    --font: 'Poppins', sans-serif;
+  }
+
+  html { font-family: var(--font); scroll-behavior: smooth; }
+
+  body {
+    min-height: 100vh;
+    background: #060a12;
+    color: #e8eaf0;
+    overflow-x: hidden;
+  }
+
+  /* ── BANNER BACKGROUND ── */
+  .bg-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+  }
+  .bg-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('https://i.ibb.co/W43c9LZN/699431357-122192854106756267-3878118451031824539-n.png') center/cover no-repeat;
+    filter: blur(3px) brightness(0.38) saturate(1.4);
+    transform: scale(1.06);
+  }
+  .bg-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 0%, rgba(0,100,200,0.28) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 80% 100%, rgba(0,30,90,0.5) 0%, transparent 65%),
+      linear-gradient(180deg, rgba(6,10,18,0.55) 0%, rgba(6,10,18,0.82) 60%, rgba(6,10,18,0.97) 100%);
+  }
+  .noise {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.028;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* ── VISITOR COUNTER BADGE ── */
+  .visitor-badge {
+    position: fixed;
+    top: 82px;
+    right: 16px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 999px;
+    backdrop-filter: blur(18px) saturate(1.5);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.04);
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(180,210,240,0.85);
+    letter-spacing: 0.04em;
+    animation: fadeSlideDown 0.8s cubic-bezier(0.22,1,0.36,1) 0.4s both;
+    white-space: nowrap;
+  }
+  .visitor-icon {
+    width: 14px; height: 14px;
+    opacity: 0.75;
+    flex-shrink: 0;
+  }
+  .visitor-count {
+    color: var(--neon-blue);
+    font-weight: 700;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ── HEADER ── */
+  header {
+    width: 100%;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: rgba(6,10,18,0.45);
+    backdrop-filter: blur(18px) saturate(1.5);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .header-left { display: flex; align-items: center; }
+  header a { text-decoration: none; display: flex; align-items: center; gap: 14px; }
+  .ch-logo {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    border: 2px solid rgba(0,180,255,0.5);
+    box-shadow: 0 0 14px rgba(0,180,255,0.35);
+    object-fit: cover;
+    flex-shrink: 0;
+    transition: box-shadow 0.3s;
+  }
+  header a:hover .ch-logo { box-shadow: 0 0 22px rgba(0,180,255,0.7); }
+  .ch-name {
+    font-size: 15px; font-weight: 600;
+    color: #e8eaf0;
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+  }
+  .ch-sub-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 1px;
+  }
+  .ch-handle { font-size: 11px; font-weight: 400; color: rgba(180,200,220,0.65); letter-spacing: 0.04em; }
+  .ch-sub-count {
+    font-size: 11px; font-weight: 600;
+    color: var(--neon-blue);
+    letter-spacing: 0.02em;
+    background: rgba(0,180,255,0.1);
+    border: 1px solid rgba(0,180,255,0.25);
+    border-radius: 999px;
+    padding: 1px 8px;
+  }
+
+  /* ── HERO BANNER AREA ── */
+  .hero {
+    width: 100%;
+    max-width: 960px;
+    padding: 56px 24px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 18px;
+    background: rgba(0,180,255,0.1);
+    border: 1px solid rgba(0,180,255,0.3);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--neon-blue);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    animation: fadeSlideDown 0.7s ease both;
+  }
+  .badge-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--neon-blue);
+    box-shadow: 0 0 8px var(--neon-blue);
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.55;transform:scale(0.8)} }
+
+  /* ── GAME PROFILE CARD ── */
+  .game-profile-card {
+    width: 100%;
+    max-width: 680px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(28px) saturate(1.6);
+    -webkit-backdrop-filter: blur(28px) saturate(1.6);
+    padding: 26px 28px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    animation: fadeSlideUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.1s both;
+    position: relative;
+    overflow: hidden;
+  }
+  .game-profile-card::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: radial-gradient(ellipse, rgba(0,180,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .game-logo-wrap {
+    flex-shrink: 0;
+    width: 100px; height: 100px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid rgba(0,180,255,0.3);
+    box-shadow: 0 0 20px rgba(0,180,255,0.2), 0 6px 20px rgba(0,0,0,0.5);
+  }
+  .game-logo-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .game-profile-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .game-profile-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--neon-blue);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .game-profile-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: #f0f4ff;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .game-profile-desc {
+    font-size: 12.5px;
+    color: rgba(180,200,225,0.72);
+    line-height: 1.7;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ── MAIN GLASS CARD ── */
+  .glass-card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(28px) saturate(1.6);
+    -webkit-backdrop-filter: blur(28px) saturate(1.6);
+    padding: 42px 40px 38px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    animation: fadeSlideUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.2s both;
+    position: relative;
+    overflow: hidden;
+  }
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%; transform: translateX(-50%);
+    width: 240px; height: 120px;
+    background: radial-gradient(ellipse, rgba(0,180,255,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .lock-icon {
+    width: 62px; height: 62px;
+    border-radius: 18px;
+    background: rgba(0,180,255,0.1);
+    border: 1px solid rgba(0,180,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 22px;
+    box-shadow: 0 0 24px rgba(0,180,255,0.2);
+  }
+  .lock-icon svg { width: 30px; height: 30px; stroke: var(--neon-blue); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .card-title {
+    font-size: 20px; font-weight: 700;
+    text-align: center;
+    color: #f0f4ff;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .card-desc {
+    font-size: 13.5px; font-weight: 400;
+    text-align: center;
+    color: rgba(180,200,225,0.75);
+    line-height: 1.65;
+    margin-bottom: 30px;
+    max-width: 340px;
+  }
+
+  /* Input */
+  .input-wrap {
+    width: 100%;
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .pw-input {
+    width: 100%;
+    padding: 14px 50px 14px 18px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 12px;
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 500;
+    color: #e8eaf0;
+    letter-spacing: 0.12em;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+    caret-color: var(--neon-blue);
+  }
+  .pw-input::placeholder { color: rgba(180,200,225,0.4); letter-spacing: 0.04em; font-weight: 400; }
+  .pw-input:focus {
+    border-color: rgba(0,180,255,0.5);
+    background: rgba(0,180,255,0.05);
+    box-shadow: 0 0 0 3px rgba(0,180,255,0.12), 0 0 18px rgba(0,180,255,0.1);
+  }
+  .eye-btn {
+    position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; cursor: pointer; padding: 4px;
+    color: rgba(180,200,225,0.5);
+    transition: color 0.2s;
+    display: flex;
+  }
+  .eye-btn:hover { color: var(--neon-blue); }
+  .eye-btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Verify button */
+  .btn-verify {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #006fc7 0%, #00b4ff 60%, #00d4ff 100%);
+    border: none;
+    border-radius: 12px;
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    box-shadow: 0 0 22px rgba(0,180,255,0.45), 0 4px 16px rgba(0,100,200,0.4);
+    transition: opacity 0.35s cubic-bezier(0.22,1,0.36,1), transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    margin-top: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-verify.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .btn-verify::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.18) 60%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.55s ease;
+  }
+  .btn-verify:hover::after { transform: translateX(100%); }
+  .btn-verify:hover { box-shadow: 0 0 38px rgba(0,180,255,0.65), 0 6px 22px rgba(0,100,200,0.5); transform: translateY(-1px); }
+  .btn-verify:active { transform: scale(0.98) translateY(0); }
+
+  /* Error message */
+  .error-msg {
+    width: 100%;
+    margin-top: 14px;
+    padding: 13px 16px;
+    background: rgba(255,77,90,0.1);
+    border: 1px solid rgba(255,77,90,0.3);
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #ff8088;
+    display: none;
+    animation: shakeIn 0.4s ease;
+  }
+  .error-msg.show { display: block; }
+  .error-msg .yt-link {
+    color: var(--neon-blue);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0,180,255,0.4);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .error-msg .yt-link:hover { color: #60d4ff; border-color: #60d4ff; }
+
+  /* Success overlay */
+  .success-msg {
+    width: 100%;
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: rgba(0,220,130,0.1);
+    border: 1px solid rgba(0,220,130,0.3);
+    border-radius: 10px;
+    font-size: 13px;
+    color: #5dffc1;
+    text-align: center;
+    display: none;
+    animation: fadeSlideUp 0.4s ease;
+  }
+  .success-msg.show { display: block; }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-size: 18px; font-weight: 700;
+    color: #e8eaf0;
+    margin-bottom: 6px;
+    text-align: left;
+    width: 100%;
+    letter-spacing: -0.01em;
+  }
+  .section-sub {
+    font-size: 13px; color: rgba(180,200,225,0.6);
+    margin-bottom: 22px;
+    text-align: left;
+    width: 100%;
+  }
+
+  /* ── VIDEOS SECTION ── */
+  .videos-section {
+    width: 100%;
+    max-width: 960px;
+    padding: 8px 24px 64px;
+    animation: fadeSlideUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.3s both;
+  }
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 16px;
+  }
+  .video-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s, border-color 0.3s;
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    text-decoration: none;
+    display: block;
+  }
+  .video-card:hover {
+    transform: translateY(-5px) scale(1.015);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.55), 0 0 0 1px rgba(0,180,255,0.3), 0 0 20px rgba(0,180,255,0.12);
+    border-color: rgba(0,180,255,0.35);
+  }
+  .thumb-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    background: rgba(0,0,0,0.35);
+    overflow: hidden;
+  }
+  .thumb-img {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease, filter 0.3s;
+    filter: brightness(0.85);
+  }
+  .video-card:hover .thumb-img { transform: scale(1.06); filter: brightness(1); }
+  .play-badge {
+    position: absolute;
+    inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .video-card:hover .play-badge { opacity: 1; }
+  .play-circle {
+    width: 46px; height: 46px;
+    background: rgba(0,180,255,0.85);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 24px rgba(0,180,255,0.7);
+    backdrop-filter: blur(8px);
+  }
+  .play-circle svg { width: 20px; height: 20px; fill: #fff; margin-left: 3px; }
+  .live-pill {
+    position: absolute;
+    top: 9px; left: 9px;
+    background: rgba(255,40,40,0.88);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 9px;
+    border-radius: 4px;
+    backdrop-filter: blur(6px);
+    display: flex; align-items: center; gap: 5px;
+  }
+  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: pulse 1.4s ease infinite; }
+
+  .video-info {
+    padding: 13px 14px 14px;
+  }
+  .video-num {
+    font-size: 10px; font-weight: 600;
+    color: var(--neon-blue);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .video-title {
+    font-size: 13px; font-weight: 600;
+    color: #d8e2f0;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .video-meta {
+    font-size: 11px; color: rgba(160,185,215,0.6);
+    margin-top: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .video-meta span { display: flex; align-items: center; gap: 4px; }
+
+  /* ── FOOTER ── */
+  footer {
+    width: 100%;
+    text-align: center;
+    padding: 22px 24px;
+    font-size: 12px;
+    color: rgba(160,185,215,0.4);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    position: relative; z-index: 2;
+  }
+  footer a { color: var(--neon-blue); text-decoration: none; opacity: 0.8; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shakeIn {
+    0% { opacity: 0; transform: translateX(-8px); }
+    30% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    header { padding: 16px 20px; }
+    .hero { padding: 36px 16px 24px; }
+    .glass-card { padding: 32px 22px 28px; border-radius: 20px; }
+    .card-title { font-size: 18px; }
+    .videos-section { padding: 8px 16px 48px; }
+    .video-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .section-title { font-size: 16px; }
+    .game-profile-card { flex-direction: column; align-items: flex-start; gap: 16px; padding: 20px; }
+    .game-logo-wrap { width: 80px; height: 80px; }
+    .game-profile-name { font-size: 15px; }
+    .visitor-badge { top: auto; bottom: 16px; right: 16px; }
+  }
+  @media (max-width: 380px) {
+    .video-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .glass-card { padding: 26px 16px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-wrap"></div>
+<div class="noise"></div>
+
+<!-- VISITOR COUNTER BADGE -->
+<div class="visitor-badge" id="visitorBadge" aria-label="Visitor counter">
+  <svg class="visitor-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+  </svg>
+  <span id="visitorLabel">👁 <span class="visitor-count" id="visitorCount">—</span> Visits</span>
+</div>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-left">
+      <a href="https://www.youtube.com/channel/UCXFCuktnHnoWUc1jZe9M98Q" target="_blank" rel="noopener">
+        <img class="ch-logo"
+          src="https://i.ibb.co/6J45TRgC/channels4-profile.jpg"
+          alt="YouTube Channel Logo" />
+        <div>
+          <div class="ch-name">ᴳᵃᵐⁱⁿᵍ Qᴮᴼʸ</div>
+          <div class="ch-sub-wrap">
+            <span class="ch-handle">@GamingQBoy-h2i</span>
+            <span class="ch-sub-count" id="subCount">100K+ Subscribers</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO + CARD -->
+  <section class="hero">
+
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Exclusive APK Access
+    </div>
+
+    <!-- GAME PROFILE CARD -->
+    <div class="game-profile-card" aria-label="Game Information">
+      <div class="game-logo-wrap">
+        <img src="https://i.ibb.co/rfzZhwdc/Farm-Frenzy-320x240.jpg" alt="Farm Frenzy Logo" />
+      </div>
+      <div class="game-profile-info">
+        <div class="game-profile-label">🎮 Now Available</div>
+        <div class="game-profile-name">Farm Frenzy Pc Games</div>
+        <div class="game-profile-desc">What a wonderful place your grandma's countryside is! Farming is a breathtaking experience indeed! Geese have laid the basket full of eggs and you can sell them and buy a bread machine. Then later – you can get a cow. But cheeky bears from the forest nearby are constantly attempting to steal your animals! Then again, bears can be caught and … sold for big bucks, by the way, in Farm Frenzy. Play Farm Frenzy free business game now!</div>
+      </div>
+    </div>
+
+    <!-- MAIN GLASS CARD -->
+    <div class="glass-card" role="main" aria-label="Password Unlock Form">
+
+      <div class="lock-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1" fill="#00b4ff" stroke="none"/></svg>
+      </div>
+
+      <h1 class="card-title">Unlock APK Download</h1>
+      <p class="card-desc">Enter the password to unlock the APK download link. The password is available inside the relevant game mod video.</p>
+
+      <div class="input-wrap">
+        <input
+          class="pw-input"
+          id="pwInput"
+          type="password"
+          placeholder="Enter password…"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Password"
+          inputmode="numeric"
+        />
+        <button class="eye-btn" id="eyeBtn" type="button" aria-label="Show/hide password">
+          <svg id="eyeOpen" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg id="eyeClosed" viewBox="0 0 24 24" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+        </button>
+      </div>
+
+      <button class="btn-verify" id="verifyBtn" type="button" aria-label="Verify password">
+        Verify &amp; Download ↓
+      </button>
+
+      <div class="error-msg" id="errorMsg" role="alert" aria-live="polite">
+        ⚠️ The password you entered is incorrect. Please check the password again. If you don't know the password, it is inside the relevant game mod
+        <a class="yt-link" href="https://www.youtube.com/channel/UCXFCuktnHnoWUc1jZe9M98Q" target="_blank" rel="noopener">YouTube</a>
+        video.
+      </div>
+
+      <div class="success-msg" id="successMsg" role="status" aria-live="polite">
+        ✅ Password correct! Redirecting to download…
+      </div>
+
+    </div>
+  </section>
+
+  <!-- VIDEOS SECTION -->
+  <section class="videos-section" aria-label="Related YouTube Videos">
+    <div class="section-title">Watch Related Videos</div>
+    <div class="section-sub">Click any video to watch on YouTube</div>
+
+    <div class="video-grid" id="videoGrid"></div>
+  </section>
+
+</div><!-- /.page -->
+
+<footer>
+  &copy; 2025 ᴳᵃᵐⁱⁿᵍ Qᴮᴼʸ &nbsp;·&nbsp;
+  <a href="https://www.youtube.com/channel/UCXFCuktnHnoWUc1jZe9M98Q" target="_blank" rel="noopener">Visit YouTube Channel</a>
+</footer>
+
+<script>
+  /* ── CONFIG ── */
+  const CORRECT_PASSWORD = "6542";
+  const APK_LINK = "https://www.mediafire.com/file/jxyg62oidl2196x/FarmFrenzy.exe/file";
+  const YT_CHANNEL = "https://www.youtube.com/channel/UCXFCuktnHnoWUc1jZe9M98Q";
+
+  const VIDEOS = [
+    {
+      url: "https://youtu.be/W9ZJPYmnAho?si=qjCGIp1A4hGW-1HP",
+      id: "W9ZJPYmnAho",
+      title: "SUBWAY SURFERS MOD APK V3.63.1 TERBARU 2026!! UNLIMITED MONEY & UNLOCK ALL CHARACTER",
+      label: "Video 01"
+    },
+    {
+      url: "https://www.youtube.com/live/wMhQTxV6v4M?si=OjaqlIJPM2rEl3JL",
+      id: "wMhQTxV6v4M",
+      title: "Fill Maze LIVE 🔥 Can I Complete ALL Levels? 🧩🎮",
+      label: "Video 02"
+    },
+    {
+      url: "https://www.youtube.com/live/ONiMZpGmRHM?si=2JAcGc8Q2iiBQx5Z",
+      id: "ONiMZpGmRHM",
+      title: "Can I Survive Every Hill? | Hill Climb Racing LIVE (Ep 01)",
+      label: "Video 03"
+    },
+    {
+      url: "https://www.youtube.com/live/WBNkvSeMhrY?si=8i57JbqEVpNpDTZj",
+      id: "WBNkvSeMhrY",
+      title: "Can I Survive Every Hill? | Hill Climb Racing LIVE",
+      label: "Video 04"
+    },
+    {
+      url: "https://www.youtube.com/live/iCAOU_HspsI?si=uNNDjwonSj62SYQk",
+      id: "iCAOU_HspsI",
+      title: "🔴 LIVE: Playing Super Brick Ball Until I Beat It! 💥🎮 | Endless Levels Challenge!",
+      label: "Video 05"
+    },
+    {
+      url: "https://youtu.be/4XlH6BbQKWc?si=B0lsiKmXXbC5R0a1",
+      id: "4XlH6BbQKWc",
+      title: "Temple Run Mod Menu v1.37.0 Latest Version 🔥🚀 Unlimited Features | 100% Working | Gamen Qboy Mods",
+      label: "Video 06"
+    },
+    {
+      url: "https://youtube.com/shorts/RSsVut390Z8?si=QgMfWqArPjguqaDv",
+      id: "RSsVut390Z8",
+      title: "Red and Black Simple Subscribe Youtube Button Mobile Video #gaminglive #netharuqboy #livestream",
+      label: "Video 07"
+    }
+  ];
+
+  /* ── VIDEO GRID ── */
+  const grid = document.getElementById('videoGrid');
+  VIDEOS.forEach(v => {
+    const thumb = `https://img.youtube.com/vi/${v.id}/hqdefault.jpg`;
+    const card = document.createElement('a');
+    card.href = v.url;
+    card.target = "_blank";
+    card.rel = "noopener";
+    card.className = "video-card";
+    card.setAttribute('aria-label', v.title);
+    card.innerHTML = `
+      <div class="thumb-wrap">
+        <img class="thumb-img" src="${thumb}" alt="${v.title}" loading="lazy" />
+        <div class="play-badge" aria-hidden="true">
+          <div class="play-circle">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+        <div class="live-pill" aria-label="Live video"><span class="live-dot"></span>LIVE</div>
+      </div>
+      <div class="video-info">
+        <div class="video-num">${v.label}</div>
+        <div class="video-title">${v.title}</div>
+        <div class="video-meta"><span>▶ Watch on YouTube</span></div>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  /* ── PASSWORD LOGIC ── */
+  const pwInput = document.getElementById('pwInput');
+  const verifyBtn = document.getElementById('verifyBtn');
+  const errorMsg = document.getElementById('errorMsg');
+  const successMsg = document.getElementById('successMsg');
+  const eyeBtn = document.getElementById('eyeBtn');
+  const eyeOpen = document.getElementById('eyeOpen');
+  const eyeClosed = document.getElementById('eyeClosed');
+
+  pwInput.addEventListener('input', () => {
+    const hasText = pwInput.value.length > 0;
+    verifyBtn.classList.toggle('visible', hasText);
+    if (errorMsg.classList.contains('show')) {
+      errorMsg.classList.remove('show');
+    }
+    if (successMsg.classList.contains('show')) {
+      successMsg.classList.remove('show');
+    }
+  });
+
+  verifyBtn.addEventListener('click', () => {
+    const entered = pwInput.value.trim();
+    if (entered === CORRECT_PASSWORD) {
+      errorMsg.classList.remove('show');
+      successMsg.classList.add('show');
+      verifyBtn.textContent = '✓ Redirecting…';
+      verifyBtn.style.background = 'linear-gradient(135deg, #00a060, #00e08a)';
+      verifyBtn.style.boxShadow = '0 0 28px rgba(0,200,120,0.55)';
+      setTimeout(() => { window.location.href = APK_LINK; }, 1200);
+    } else {
+      successMsg.classList.remove('show');
+      errorMsg.classList.remove('show');
+      void errorMsg.offsetWidth;
+      errorMsg.classList.add('show');
+      pwInput.focus();
+      pwInput.select();
+      verifyBtn.classList.add('visible');
+    }
+  });
+
+  pwInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && verifyBtn.classList.contains('visible')) {
+      verifyBtn.click();
+    }
+  });
+
+  /* ── EYE TOGGLE ── */
+  eyeBtn.addEventListener('click', () => {
+    const isPassword = pwInput.type === 'password';
+    pwInput.type = isPassword ? 'text' : 'password';
+    eyeOpen.style.display = isPassword ? 'none' : '';
+    eyeClosed.style.display = isPassword ? '' : 'none';
+  });
+
+  /* ── SUBSCRIBER COUNT (No-API-Key method) ── */
+  function formatSubCount(n) {
+    if (n >= 1_000_000) return (n / 1_000_000).toFixed(1).replace(/\.0$/, '') + 'M Subscribers';
+    if (n >= 1_000)     return (n / 1_000).toFixed(1).replace(/\.0$/, '') + 'K Subscribers';
+    return n.toLocaleString() + ' Subscribers';
+  }
+
+  async function fetchSubscriberCount() {
+    const subEl = document.getElementById('subCount');
+    const FALLBACK = '100K+ Subscribers';
+    try {
+      // Primary: yt.lemnoslife.com free scraper
+      const res = await fetch(
+        'https://yt.lemnoslife.com/channels?handle=@GamingQBoy-h2i',
+        { signal: AbortSignal.timeout(6000) }
+      );
+      if (!res.ok) throw new Error('Non-OK response');
+      const data = await res.json();
+      // The API returns items[0].statistics.subscriberCount
+      const raw = data?.items?.[0]?.statistics?.subscriberCount;
+      if (raw !== undefined && raw !== null) {
+        const count = parseInt(raw, 10);
+        if (!isNaN(count)) {
+          subEl.textContent = formatSubCount(count);
+          return;
+        }
+      }
+      throw new Error('No subscriber data');
+    } catch (_) {
+      // Fallback silently
+      subEl.textContent = FALLBACK;
+    }
+  }
+  fetchSubscriberCount();
+
+  /* ── VISITOR COUNTER (localStorage) ── */
+  (function initVisitorCounter() {
+    const KEY = 'gqboy_visit_count';
+    let count = parseInt(localStorage.getItem(KEY) || '0', 10);
+    count += 1;
+    localStorage.setItem(KEY, count);
+    const el = document.getElementById('visitorCount');
+    if (el) {
+      // Format nicely
+      if (count >= 1000) {
+        el.textContent = (count / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+      } else {
+        el.textContent = count.toLocaleString();
+      }
+    }
+  })();
+</script>
+</body>
+</html>
